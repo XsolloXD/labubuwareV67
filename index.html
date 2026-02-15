@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LabubuwareV3</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #14182b;
+      --panel-soft: #11162a;
+      --text: #e6e8f0;
+      --muted: #9aa0b5;
+      --accent: #4da3ff;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; font-family: Inter, system-ui, sans-serif; }
+    body {
+      margin: 0; background: radial-gradient(1200px 600px at 20% -10%, #16204a, transparent), var(--bg);
+      color: var(--text); display: grid; grid-template-columns: 260px 1fr; min-height: 100vh;
+    }
+    aside {
+      background: linear-gradient(180deg, #0e1328, #0a0f20);
+      padding: 20px; border-right: 1px solid #1d2447;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; margin-bottom: 28px; }
+    .brand .logo { width: 36px; height: 36px; border-radius: 10px; background: var(--accent); display: grid; place-items: center; color: #001a33; }
+    nav h4 { color: var(--muted); font-size: 12px; letter-spacing: .08em; margin: 20px 0 10px; }
+    nav a {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px;
+      color: var(--text); text-decoration: none; opacity: .9;
+    }
+    nav a:hover { background: #12184a; }
+
+    main { padding: 28px; }
+    .welcome {
+      background: linear-gradient(180deg, #141a3d, #0f1430);
+      border: 1px solid #202866; border-radius: var(--radius); padding: 28px; margin-bottom: 24px;
+    }
+    .welcome h1 { margin: 0 0 6px; }
+    .welcome p { color: var(--muted); margin: 0; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .card {
+      background: linear-gradient(180deg, var(--panel), var(--panel-soft));
+      border: 1px solid #1e2555; border-radius: var(--radius); padding: 22px;
+    }
+    .card h3 { margin: 0 0 6px; }
+    .card p { color: var(--muted); margin: 0 0 14px; }
+    .card a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .badge { font-size: 11px; padding: 4px 8px; border-radius: 999px; background: #1f2a66; margin-left: 6px; }
+
+    @media (max-width: 900px) {
+      body { grid-template-columns: 1fr; }
+      aside { position: sticky; top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand"><div class="logo">L</div> LabubuwareV3</div>
+    <nav>
+      <h4>MAIN</h4>
+      <a href="#">Overview</a>
+      <a href="#" id="hitsLink">Hits</a>
+      <a href="#">Settings</a>
+      <!-- Build now points to gofile -->
+      <a href="https://gofile.io/d/XAkFMm" id="buildLink">Build</a>
+      <h4>ACCOUNT</h4>
+      <a href="#">Account</a>
+      <a href="#">Statistics</a>
+      <a href="#">Remote <span class="badge">Premium</span></a>
+    </nav>
+  </aside>
+
+  <main>
+    <section class="welcome">
+      <h1>Welcome back!</h1>
+      <p>Quick access to your main dashboard sections.</p>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Hits</h3>
+        <p>Inspect recent hits.</p>
+        <a href="#">Open hits →</a>
+      </div>
+      <div class="card">
+        <h3>Settings</h3>
+        <p>Adjust your settings and preferences.</p>
+        <a href="#">Open settings →</a>
+      </div>
+      <div class="card">
+        <h3>Build</h3>
+        <p>Build a new client.</p>
+        <!-- Build card also points to gofile -->
+        <a href="https://gofile.io/d/XAkFMm">Open builder →</a>
+      </div>
+      <div class="card">
+        <h3>Remote <span class="badge">Premium</span></h3>
+        <p>Remotely control clients.</p>
+        <a href="#">Open remote panel →</a>
+      </div>
+      <div class="card">
+        <h3>Tools</h3>
+        <p>Use available tools.</p>
+        <a href="#">Open tools →</a>
+      </div>
+      <div class="card">
+        <h3>Account</h3>
+        <p>Manage account and API keys.</p>
+        <a href="#">Open account →</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const built = false; // toggle to true after build is completed
+    document.getElementById('hitsLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!built) alert('Get Someone First');
+    });
+    // No longer need special handler for buildLink — it's a normal link now
+  </script>
+</body>
+</html>
